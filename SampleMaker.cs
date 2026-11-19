@@ -674,11 +674,12 @@ namespace SampleMaker
             string dir = LoadLastFolder();
             if (dir == null)
             {
-                dir = @"E:\Loops Store\Song Samples";
+                // First save: a "Sample Maker" folder in the user's Music folder (after that, the last folder used).
+                dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic), "Sample Maker");
                 try { Directory.CreateDirectory(dir); }
                 catch
                 {
-                    // E: drive not available - fall back to a Samples folder next to the app
+                    // Music folder not available - fall back to a Samples folder next to the app
                     dir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Samples");
                     try { Directory.CreateDirectory(dir); } catch { }
                 }
